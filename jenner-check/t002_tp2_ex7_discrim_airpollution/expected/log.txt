@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data ap;
+5          infile datalines delimiter=',';
+6          input city$ so2 temp man pop wind rain raindays;
+7          datalines;
+38         ;
+39         run;
+NOTE: DATA WORK.AP
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.AP has 30 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         /* Rajout de variable catégorique */
+42         data ap;
+43         set ap;
+44         if so2<50 then pol=0;
+45         if 50<so2<70 then pol=1;
+46         if so2>70 then pol=2;
+47         run;
+NOTE: DATA WORK.AP
+
+
+NOTE: There were 30 observations read from the data set WORK.AP.
+NOTE: The data set WORK.AP has 30 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48         proc print data=ap;
+49         run;
+NOTE: PROC PRINT data=WORK.AP
+
+NOTE: PROC PRINT completed: 30 observations printed, 9 variables
+50
+51         /* AFD */
+52         proc discrim data=ap anova list crosslist crossvalidate;
+53         	class pol;
+54         	var temp man pop wind rain raindays;
+55         	run;
+NOTE: PROC DISCRIM data=WORK.AP method=Normal pool=Yes
+
+56
+57         /* On ne garde que man et pop qui sont les deux seules variables explicatives significatives */
+58
+59
+60         proc discrim data=ap crossvalidate;
+61         	class pol;
+62         	var man pop;
+63         	priors equal; /* pk=1/nbclasses */
+64         	run;
+NOTE: PROC DISCRIM data=WORK.AP method=Normal pool=Yes
+
+65
+66         proc discrim data=ap crossvalidate;
+67         	class pol;
+68         	var man pop;
+69         	priors prop; /* pk=nk/n */
+70         	run;
+NOTE: PROC DISCRIM data=WORK.AP method=Normal pool=Yes
+

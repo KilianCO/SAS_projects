@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_tp2_ex7_discrim_airpollution",
+  "source_file": "TP2_Ex7.sas",
+  "source_blob_sha": "171434bb255008a58e775c69089b3ddc377d283d",
+  "source_commit": "b14485bd9852d45b2919384fe85e885209ece7e4",
+  "notes": "PROC DISCRIM on pollution classes; infile replaced by 30 inline mock rows"
+}

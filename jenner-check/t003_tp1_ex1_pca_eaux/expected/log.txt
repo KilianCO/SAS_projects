@@ -1,0 +1,107 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data d;
+5          input hco so4 cl ca mg na s$ p;
+6          datalines;
+39         ;
+40         run;
+NOTE: DATA WORK.D
+
+NOTE: Processing inline DATALINES (32 lines)
+
+NOTE: The data set WORK.D has 32 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41         /* Means */
+42         proc means data = d;
+43         	var hco so4 cl ca mg na p;
+44         	title "Premières analyses";
+45         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+46
+47         /* Test de normalité */
+48         proc univariate data=d normal;
+49         histogram /normal;
+50            var hco so4 cl ca mg na;
+51            title "Statistique descriptive";
+52         run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_hco.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_so4.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_cl.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_ca.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_mg.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_na.svg
+53         /* Si la p-vlue est inférieure à 5% on rejette HO l'hypothèse de normalité */
+54
+55
+56         /* Matrice corrélation */
+57         PROC CORR data= d ;
+58         VAR hco so4 cl ca mg na p;
+59         run;
+NOTE: PROC CORR data=WORK.D
+
+60
+61
+62         /* ACP */
+63         proc princomp data=d out=sortie outstat=st plots(ncomp=2 flip)=(pattern(circles=1.0) score);
+64         title "ACP pour les eaux";
+65         var hco so4 cl ca mg na;
+66         run;
+NOTE: PROC PRINCOMP data=WORK.D
+
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=3.331504  Proportion=0.5553  Cumulative=0.5553
+NOTE:   Prin2: Eigenvalue=1.076146  Proportion=0.1794  Cumulative=0.7346
+NOTE:   Prin3: Eigenvalue=0.667492  Proportion=0.1112  Cumulative=0.8459
+NOTE:   Prin4: Eigenvalue=0.481851  Proportion=0.0803  Cumulative=0.9262
+NOTE:   Prin5: Eigenvalue=0.253537  Proportion=0.0423  Cumulative=0.9684
+NOTE:   Prin6: Eigenvalue=0.189470  Proportion=0.0316  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6
+NOTE:   hco             0.399098   -0.428385    0.326074    0.573871   -0.060964   -0.466731
+NOTE:   so4             0.425861   -0.494995   -0.087221   -0.114816    0.499025    0.551186
+NOTE:   cl              0.383288    0.275435    0.727957   -0.277563   -0.301575    0.281629
+NOTE:   ca              0.440515    0.150940   -0.532335    0.285502   -0.576758    0.292611
+NOTE:   mg              0.332275    0.686436   -0.050008    0.286014    0.568674   -0.103461
+NOTE:   na              0.456063   -0.040305   -0.265076   -0.645858   -0.016401   -0.550196
+NOTE: Number of Observations: 32
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.SORTIE has 32 observations and 14 variables.
+NOTE: ODS plot written: ./ods_output/princomp_scree.svg
+NOTE: ODS plot written: ./ods_output/princomp_scores.svg
+NOTE: ODS plot written: ./ods_output/princomp_pattern.svg
+NOTE: PROC PRINCOMP ODS Graphics generated.
+NOTE: PROC PRINCOMP completed.
+67
+68         /* Remarques */
+69         /* L'ACP se fait seulement sur des variables numériques
+70         1 - Statistique descriptive : moyenne, écart-type, corrélations, hist, test de Normalité. Interprétation
+71         2 - Sélectionner le nb de composantes principales q telles que : variance expliquée >75% et Var(z_q+1)<1
+72         3 - Interpréter le lien entre z_j et X_k en regardant le cercle de corrélation
+73         	Z_j et X_k sont corrélées si abs(Corr(Zj,Xk))~=1
+74         4 - Expliquer les observations de z_1...z_q en tenant compte de l'étape 3
+75         5 - Représenter un graphique des composantes principales (càd les Z) fonction de variables qualitatives
+76         	Interprétation des observations extrêmes
+77         	Faire des clusters et les interpréter
+78         */
+79
+80         /* Analyse des résultats */
+81         proc plot data=sortie;
+82         title "Les eaux minérales en fonctions des deux axes";
+83         plot prin2*prin1 = "*" $s;
+84         run;
+85
+86         proc print data=st;
+NOTE: PROC PLOT data=WORK.SORTIE
+
+NOTE: PROC PLOT produced 1 plot(s) from 32 observations.
+87         title "Statistique sur les axes principaux";
+88         run;
+NOTE: PROC PRINT data=WORK.ST
+
+NOTE: PROC PRINT completed: 16 observations printed, 8 variables

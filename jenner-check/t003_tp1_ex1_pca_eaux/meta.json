@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_tp1_ex1_pca_eaux",
+  "source_file": "TP1_ex1.sas",
+  "source_blob_sha": "fbc06e1050d6f1f186e28d68cb69db03a8c200ac",
+  "source_commit": "b14485bd9852d45b2919384fe85e885209ece7e4",
+  "notes": "MEANS, UNIVARIATE, CORR, PRINCOMP and PLOT on mineral-water data; infile replaced by 32 inline mock rows"
+}
