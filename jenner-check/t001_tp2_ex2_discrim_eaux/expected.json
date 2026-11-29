@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-29T11:16:04.973102Z",
+  "_captured_run_id": "r_d22e1ae2577f4f28971094edabb9f0bf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.EAUX has 32 observations and 8 variables.",
+    "NOTE: The data set WORK.D has 32 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

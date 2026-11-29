@@ -1,0 +1,386 @@
+                                                   The Jenner System               11:16 Sunday, November 29, 2026     1
+
+                     Obs    city      so2    temp    man    pop    wind    rain    raindays    pol
+
+                       1    city1      65     56      64     78    10.7     35        113       1
+                       2    city2      45     67     654    402     8.7     49        124       0
+                       3    city3      55     47     260    154     7.4     26        123       1
+                       4    city4      45     60     674    674    11.0     35        124       0
+                       5    city5      90     47     157    447    10.7     44        105       2
+                       6    city6      65     73     217    494    10.7     30         91       1
+                       7    city7     110     57     509    461    10.5     22        100       2
+                       8    city8      30     49      63    204     9.5     34         98       0
+                       9    city9      75     71     645    535     9.9     31         99       2
+                      10    city10     70     62     169     71     6.1     43         93       .
+                      11    city11     70     68     177    494    11.9     26        107       .
+                      12    city12     10     53     252    349     9.0     44        155       0
+                      13    city13     55     53     592    479    11.0     21        125       1
+                      14    city14     65     66     632    884    11.4     33        144       1
+                      15    city15     30     62     190    586     9.1     47        136       0
+                      16    city16     30     64      39    844    10.8     25         98       0
+                      17    city17     65     64     158    619     6.4     41        146       1
+                      18    city18     70     62     529    853    10.7     48        151       .
+                      19    city19     10     52     230    333     6.3     23        144       0
+                      20    city20     65     62      63    828    11.4     22        136       1
+                      21    city21     55     64     552    670     9.1     42        115       1
+                      22    city22     65     61     581    876     8.9     50        111       1
+                      23    city23    110     61     300    622    11.4     26        137       2
+                      24    city24     30     58     159    451     8.7     22        110       0
+                      25    city25     60     47     252    735     7.8     23         99       1
+                      26    city26    110     65     409    196     7.5     24        139       2
+                      27    city27     45     68     131    457    11.3     25        108       0
+                      28    city28     30     67     476    577     8.4     33        105       0
+                      29    city29     55     55     129    789     8.2     30        150       1
+                      30    city30     65     59      53    443     8.0     39        117       1
+
+
+                                                   The Jenner System               11:16 Sunday, November 29, 2026     2
+
+
+                                                 The DISCRIM Procedure
+
+      Total Sample Size          27    DF Total              26
+      Variables                   6    DF Within Classes     24
+      Classes                     3    DF Between Classes     2
+
+      Number of Observations Read     30
+      Number of Observations Used     27
+
+
+                          Class Level Information
+
+pol           Variable Name  Frequency       Weight   Proportion Prior Probability
+0             _0                    10      10.0000     0.370370         0.333333
+1             _1                    12      12.0000     0.444444         0.333333
+2             _2                     5       5.0000     0.185185         0.333333
+
+                                                        Univariate Test Statistics                                                         
+                                                  F Statistics,    Num DF=2,   Den DF=24                                                   
+
+Variable  Total Standard Deviation  Pooled Standard Deviation  Between Standard Deviation  R-Square  R-Square / (1-RSq)   F Value    Pr > F
+temp                        7.3659                     7.6423                      0.7051    0.0063              0.0064      0.08    0.9265
+man                       219.2608                   223.4445                     53.5930    0.0414              0.0431      0.52    0.6024
+pop                       222.6778                   223.7990                     69.5848    0.0676              0.0725      0.87    0.4317
+wind                        1.5687                     1.6042                      0.3507    0.0346              0.0358      0.43    0.6553
+rain                        9.2001                     9.4383                      1.8664    0.0285              0.0293      0.35    0.7069
+raindays                   18.7336                    19.3376                      2.8874    0.0164              0.0167      0.20    0.8196
+        Average R-Square
+
+        Unweighted             0.0324754
+        Weighted by Variance   0.0544991
+
+
+                                         Pooled Covariance Matrix Information                           
+
+               pol       Covariance Matrix Rank  Natural Log of the Determinant of the Covariance Matrix
+               Pooled                         6                                                 36.53296
+
+
+                                          Generalized Squared Distance to pol  
+
+                                         From             0         1         2
+                                         0                0   0.32661   0.90506
+                                         1          0.32661         0   1.42059
+                                         2          0.90506   1.42059         0
+
+
+                                         Linear Discriminant Function for pol   
+
+                                       Variable          0          1          2
+                                       Constant  -81.24550  -79.50989  -81.36392
+                                       temp        1.04362    1.00410    1.02910
+                                       man        -0.00900   -0.00888   -0.00570
+                                       pop        -0.01234   -0.00973   -0.01417
+                                       wind        4.69108    4.61502    4.98027
+                                       rain        0.33143    0.31773    0.27639
+                                       raindays    0.44734    0.45013    0.44447
+
+        Classification Results for Calibration Data: WORK.AP
+        Resubstitution Results using Linear Discriminant Function
+
+                                Posterior Probability of Membership in pol
+           From  Classified
+      Obs  pol   into pol              0         1         2
+
+        1  1     0           *    0.4407    0.1270    0.4323
+        2  0     0                0.4401    0.2026    0.3573
+        3  1     2           *    0.3441    0.2638    0.3921
+        4  0     2           *    0.2123    0.2669    0.5208
+        5  2     0           *    0.4129    0.3880    0.1991
+        6  1     0           *    0.4391    0.1958    0.3650
+        7  2     2                0.1642    0.1520    0.6838
+        8  0     0                0.4481    0.2517    0.3002
+        9  2     2                0.2505    0.1515    0.5979
+       10        0                0.6651    0.1806    0.1543
+       11        2                0.3490    0.1904    0.4606
+       12  0     0                0.4667    0.3545    0.1788
+       13  1     2           *    0.1165    0.1399    0.7436
+       14  1     1                0.2285    0.4110    0.3605
+       15  0     0                0.4880    0.4321    0.0799
+       16  0     1           *    0.3277    0.5513    0.1210
+       17  1     1                0.4346    0.5292    0.0363
+       18        1                0.3202    0.5383    0.1415
+       19  0     1           *    0.3624    0.4351    0.2026
+       20  1     1                0.2881    0.5584    0.1535
+       21  1     1                0.3703    0.3970    0.2327
+       22  1     1                0.3156    0.5883    0.0961
+       23  2     2                0.2836    0.3261    0.3903
+       24  0     0                0.3645    0.3578    0.2777
+       25  1     1                0.2069    0.6806    0.1125
+       26  2     2                0.3434    0.1564    0.5002
+       27  0     2           *    0.3848    0.2017    0.4135
+       28  0     0                0.3809    0.3274    0.2917
+       29  1     1                0.2526    0.6986    0.0488
+       30  1     0           *    0.5138    0.3995    0.0867
+
+      * Misclassified observation
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Resubstitution Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              6 60.00     2 20.00     2 20.00    10 100.00
+1              3 25.00     7 58.33     2 16.67    12 100.00
+2              1 20.00     0  0.00     4 80.00     5 100.00
+Total         10 37.04     9 33.33     8 29.63    27 100.00
+
+Priors         0.33333     0.33333     0.33333
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            0.4000      0.4167      0.2000      0.3389
+Priors          0.3333      0.3333      0.3333
+
+        Classification Results for Calibration Data: WORK.AP
+        Cross-validation Results using Linear Discriminant Function
+
+                                Posterior Probability of Membership in pol
+           From  Classified
+      Obs  pol   into pol              0         1         2
+
+        1  1     2           *    0.4311    0.0156    0.5533
+        2  0     2           *    0.2564    0.2254    0.5181
+        3  1     2           *    0.3685    0.1231    0.5084
+        4  0     2           *    0.0986    0.2695    0.6319
+        5  2     1           *    0.4785    0.5206    0.0009
+        6  1     0           *    0.4809    0.0525    0.4666
+        7  2     2                0.2269    0.2168    0.5563
+        8  0     2           *    0.2953    0.3000    0.4047
+        9  2     0           *    0.4218    0.2451    0.3330
+       12  0     1           *    0.2825    0.4947    0.2227
+       13  1     2           *    0.0559    0.0234    0.9207
+       14  1     2           *    0.2387    0.2252    0.5361
+       15  0     1           *    0.3827    0.5380    0.0793
+       16  0     1           *    0.1180    0.7751    0.1068
+       17  1     0           *    0.6350    0.3407    0.0243
+       19  0     1           *    0.1613    0.5993    0.2394
+       20  1     1                0.3865    0.4090    0.2045
+       21  1     0           *    0.4025    0.3373    0.2602
+       22  1     0           *    0.4616    0.4287    0.1097
+       23  2     1           *    0.3736    0.4590    0.1674
+       24  0     1           *    0.2994    0.3920    0.3086
+       25  1     1                0.3125    0.5206    0.1669
+       26  2     0           *    0.6852    0.2473    0.0675
+       27  0     2           *    0.2471    0.2140    0.5389
+       28  0     1           *    0.2889    0.3706    0.3405
+       29  1     1                0.3171    0.6366    0.0463
+       30  1     0           *    0.5892    0.3225    0.0883
+
+      * Misclassified observation
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Cross-validation Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              0  0.00     6 60.00     4 40.00    10 100.00
+1              5 41.67     3 25.00     4 33.33    12 100.00
+2              2 40.00     2 40.00     1 20.00     5 100.00
+Total          7 25.93    11 40.74     9 33.33    27 100.00
+
+Priors         0.33333     0.33333     0.33333
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            1.0000      0.7500      0.8000      0.8500
+Priors          0.3333      0.3333      0.3333
+
+
+                                                   The Jenner System               11:16 Sunday, November 29, 2026     3
+
+
+                                                 The DISCRIM Procedure
+
+      Total Sample Size          27    DF Total              26
+      Variables                   2    DF Within Classes     24
+      Classes                     3    DF Between Classes     2
+
+      Number of Observations Read     30
+      Number of Observations Used     27
+
+
+                          Class Level Information
+
+pol           Variable Name  Frequency       Weight   Proportion Prior Probability
+0             _0                    10      10.0000     0.370370         0.333333
+1             _1                    12      12.0000     0.444444         0.333333
+2             _2                     5       5.0000     0.185185         0.333333
+
+
+                                         Pooled Covariance Matrix Information                           
+
+               pol       Covariance Matrix Rank  Natural Log of the Determinant of the Covariance Matrix
+               Pooled                         2                                                 21.57698
+
+
+                                          Generalized Squared Distance to pol  
+
+                                         From             0         1         2
+                                         0                0   0.20351   0.36348
+                                         1          0.20351         0   0.79048
+                                         2          0.36348   0.79048         0
+
+
+                                          Linear Discriminant Function for pol 
+
+                                         Variable         0         1         2
+                                         Constant  -2.67052  -3.68891  -2.95419
+                                         man        0.00355   0.00323   0.00624
+                                         pop        0.00886   0.01093   0.00749
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Resubstitution Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              5 50.00     2 20.00     3 30.00    10 100.00
+1              3 25.00     6 50.00     3 25.00    12 100.00
+2              1 20.00     1 20.00     3 60.00     5 100.00
+Total          9 33.33     9 33.33     9 33.33    27 100.00
+
+Priors         0.33333     0.33333     0.33333
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            0.5000      0.5000      0.4000      0.4667
+Priors          0.3333      0.3333      0.3333
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Cross-validation Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              5 50.00     2 20.00     3 30.00    10 100.00
+1              3 25.00     6 50.00     3 25.00    12 100.00
+2              1 20.00     1 20.00     3 60.00     5 100.00
+Total          9 33.33     9 33.33     9 33.33    27 100.00
+
+Priors         0.33333     0.33333     0.33333
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            0.5000      0.5000      0.4000      0.4667
+Priors          0.3333      0.3333      0.3333
+
+
+                                                   The Jenner System               11:16 Sunday, November 29, 2026     4
+
+
+                                                 The DISCRIM Procedure
+
+      Total Sample Size          27    DF Total              26
+      Variables                   2    DF Within Classes     24
+      Classes                     3    DF Between Classes     2
+
+      Number of Observations Read     30
+      Number of Observations Used     27
+
+
+                          Class Level Information
+
+pol           Variable Name  Frequency       Weight   Proportion Prior Probability
+0             _0                    10      10.0000     0.370370         0.370370
+1             _1                    12      12.0000     0.444444         0.444444
+2             _2                     5       5.0000     0.185185         0.185185
+
+
+                                         Pooled Covariance Matrix Information                           
+
+               pol       Covariance Matrix Rank  Natural Log of the Determinant of the Covariance Matrix
+               Pooled                         2                                                 21.57698
+
+
+                                          Generalized Squared Distance to pol  
+
+                                         From             0         1         2
+                                         0          1.98650   1.82537   3.73628
+                                         1          2.19001   1.62186   4.16328
+                                         2          2.34999   2.41234   3.37280
+
+
+                                          Linear Discriminant Function for pol 
+
+                                         Variable         0         1         2
+                                         Constant  -3.66377  -4.49984  -4.64059
+                                         man        0.00355   0.00323   0.00624
+                                         pop        0.00886   0.01093   0.00749
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Resubstitution Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              3 30.00     6 60.00     1 10.00    10 100.00
+1              3 25.00     9 75.00     0  0.00    12 100.00
+2              2 40.00     3 60.00     0  0.00     5 100.00
+Total          8 29.63    18 66.67     1  3.70    27 100.00
+
+Priors         0.37037     0.44444     0.18519
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            0.7000      0.2500      1.0000      0.5556
+Priors          0.3704      0.4444      0.1852
+
+
+        Classification Summary for Calibration Data: WORK.AP
+
+        Cross-validation Summary using Linear Discriminant Function
+
+        Number of Observations and Percent Classified into pol
+
+From                 0           1           2       Total
+0              3 30.00     6 60.00     1 10.00    10 100.00
+1              3 25.00     8 66.67     1  8.33    12 100.00
+2              2 40.00     3 60.00     0  0.00     5 100.00
+Total          8 29.63    17 62.96     2  7.41    27 100.00
+
+Priors         0.37037     0.44444     0.18519
+
+        Error Count Estimates for pol
+
+                     0           1           2       Total
+Rate            0.7000      0.3333      1.0000      0.5926
+Priors          0.3704      0.4444      0.1852
+

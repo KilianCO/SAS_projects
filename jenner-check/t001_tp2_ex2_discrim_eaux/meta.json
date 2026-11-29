@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_tp2_ex2_discrim_eaux",
+  "source_file": "TP2_ex2.sas",
+  "source_blob_sha": "47e09b2ad80e4a8141f20f02e2989cba4e4e63db",
+  "source_commit": "b14485bd9852d45b2919384fe85e885209ece7e4",
+  "notes": "PROC DISCRIM (parametric, kernel, k-NN) of mineral-water classes; infile replaced by 32 inline mock rows; final TestEau step omitted"
+}

@@ -1,0 +1,65 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data eaux;
+5          input hco so4 cl ca mg na source$ pays;
+6          datalines;
+39         ;
+40         run;
+NOTE: DATA WORK.EAUX
+
+NOTE: Processing inline DATALINES (32 lines)
+
+NOTE: The data set WORK.EAUX has 32 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         data d;
+43         set eaux;
+44         cla=2;
+45         if (source="ond" or source="vit" or source="evi" or source="per") then cla=1;run;
+NOTE: DATA WORK.D
+
+
+NOTE: There were 32 observations read from the data set WORK.EAUX.
+NOTE: The data set WORK.D has 32 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         proc print data=d;run;
+NOTE: PROC PRINT data=WORK.D
+
+NOTE: PROC PRINT completed: 32 observations printed, 9 variables
+48
+49
+50
+51         /* Question 1 */
+52
+53         proc discrim data=d anova list crosslist crossvalidate;
+54         	class cla;
+55         	var hco so4 cl ca mg na;
+56         	run;
+NOTE: PROC DISCRIM data=WORK.D method=Normal pool=Yes
+
+57
+58         /* Question 2 */
+59
+60         proc discrim data=d method=npar kernel=normal r=2 crossvalidate;
+61         	class cla;
+62         	var hco so4 cl ca mg na;
+63         run;
+NOTE: PROC DISCRIM data=WORK.D method=Npar pool=Yes
+
+64
+65         /* Question 3 */
+66
+67         proc discrim data=d method=npar k=2 crossvalidate;
+68         	class cla;
+69         	var hco so4 cl ca mg na;
+70         run;
+NOTE: PROC DISCRIM data=WORK.D method=Npar pool=Yes
+
+71

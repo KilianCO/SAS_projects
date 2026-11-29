@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-29T11:16:04.300456Z",
+  "_captured_run_id": "r_afc3f85e3b054ace86f742a0e700e58c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.AP has 30 observations and 8 variables.",
+    "NOTE: The data set WORK.AP has 30 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
